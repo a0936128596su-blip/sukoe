@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>SUKOE不定期代購</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.jpg">
+<link rel="icon" type="image/jpeg" href="apple-touch-icon.jpg">
+<meta name="apple-mobile-web-app-title" content="SUKOE代購">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#B3122E">
+<style>
+  html,body{margin:0;height:100%;background:#0B1A12}
+  iframe{position:fixed;top:0;left:0;width:1px;min-width:100%;max-width:100%;height:100%;border:0;display:block}
+</style>
+</head>
+<body>
+<iframe id="app" title="SUKOE不定期代購" allow="clipboard-write"></iframe>
+<script>
+  document.getElementById('app').src = "https://script.google.com/macros/s/AKfycbyJlIsvzEHFJXXOWIW4g2j1ZGy70w9E9CnSf4fVI5j07PjpGc4_sffUNwwM_tqFqmDY/exec" + "?g="+encodeURIComponent((new URLSearchParams(location.search).get("g")||"").replace(/[^A-Za-z0-9_-]/g,""));
+</script>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+  /* LINE 登入（LIFF）：登入後把 ID token 交給下單頁，用來綁定官方 LINE 通知 */
+  (function(){
+    var LIFF_ID = "2013137407-BxeYXtcm", LU = null, kid = null;
+    function send(){ if (kid && LU) kid.postMessage({ senz: "line", u: LU }, "*"); }
+    window.addEventListener("message", function(e){
+      var d = e.data || {};
+      if (!d.senz || !/\.googleusercontent\.com$|script\.google\.com$/.test(e.origin)) return;
+      if (d.senz === "hi") { kid = e.source; send(); }
+      if (d.senz === "login" && window.liff) { try { liff.login({ redirectUri: location.href }); } catch (x) {} }
+    });
+    if (!window.liff) return;
+    liff.init({ liffId: LIFF_ID }).then(function(){
+      if (!liff.isLoggedIn()) return;
+      return liff.getProfile().then(function(p){ LU = { token: liff.getIDToken() || "", access: liff.getAccessToken() || "", name: p.displayName }; send(); });
+    }).catch(function(err){ console.log("LIFF", err); });
+  })();
+</script>
+</body>
+</html>
